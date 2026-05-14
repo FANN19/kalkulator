@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kalkulator Promo Retail - Distributor Modern</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font bold & modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header dengan badge -->
+    <div class="header-badge">
+      <div class="badge">PROGRAM RETAIL - MEI 2026</div>
+      <h1>🎯 Kalkulator Promo Distributor</h1>
+      <p class="sub">Hitung diskon instan • Program khusus bulan Mei</p>
+    </div>
+
+    <!-- Panel utama seperti kartu dengan efek modern -->
+    <div class="calculator-panel">
+      <!-- Input nama outlet -->
+      <div class="input-group">
+        <label for="outletName">🏪 Nama Outlet</label>
+        <input type="text" id="outletName" placeholder="Contoh: Toko Maju Jaya / Minimarket Sentosa" autocomplete="off">
+      </div>
+
+      <!-- Pilihan program promo dengan warna ikonik -->
+      <div class="input-group">
+        <label>📦 Program Promo</label>
+        <div class="promo-selector">
+          <div class="promo-card" data-promo="aqua">
+            <div class="promo-icon aqua-bg">💧</div>
+            <div class="promo-name">AQUA MIX</div>
+            <div class="promo-detail">600ml & 1500ml</div>
+          </div>
+          <div class="promo-card" data-promo="vit">
+            <div class="promo-icon vit-bg">🥤</div>
+            <div class="promo-name">VIT</div>
+            <div class="promo-detail">550ml / 1500ml</div>
+          </div>
+          <div class="promo-card" data-promo="mizone">
+            <div class="promo-icon mizone-bg">🍊</div>
+            <div class="promo-name">MIZONE</div>
+            <div class="promo-detail">All Variant</div>
+          </div>
+        </div>
+        <input type="hidden" id="selectedPromo" value="aqua">
+      </div>
+
+      <!-- Input jumlah box -->
+      <div class="input-group">
+        <label for="qtyBox">📊 Jumlah Box</label>
+        <input type="number" id="qtyBox" placeholder="Masukkan jumlah box" min="0" step="1" value="0">
+      </div>
+
+      <!-- Tombol hitung dengan efek modern -->
+      <button id="hitungBtn" class="btn-hitung">⚡ Hitung Diskon Sekarang</button>
+
+      <!-- Tabel hasil / laporan seperti spreadsheet distributor -->
+      <div class="result-spreadsheet">
+        <div class="sheet-header">
+          <div class="col-program">Program Promo</div>
+          <div class="col-qty">Jumlah Box</div>
+          <div class="col-disc">Diskon per Box</div>
+          <div class="col-total">Total Diskon</div>
+        </div>
+        <div id="resultRow" class="sheet-row dynamic-row">
+          <!-- diisi javascript dengan animasi -->
+          <div class="col-program">—</div>
+          <div class="col-qty">0</div>
+          <div class="col-disc">Rp0</div>
+          <div class="col-total">Rp0</div>
+        </div>
+        <!-- baris validasi/peringatan -->
+        <div id="warningMessage" class="warning-cell"></div>
+      </div>
+
+      <!-- info tambahan: tabel aturan promo (spreadsheet ringkasan) -->
+      <div class="rule-table">
+        <div class="rule-title">📋 Aturan Promo Distributor (Maksimal per Outlet)</div>
+        <div class="rule-grid">
+          <div class="rule-item aqua-rule">💧 AQUA MIX<br><span>2–5 box: 1.000/box | ≥6 box: 2.000/box<br>Maks 500 box</span></div>
+          <div class="rule-item vit-rule">🥤 VIT<br><span>Min 1 box: 1.500/box<br>Maks 80 box</span></div>
+          <div class="rule-item mizone-rule">🍊 MIZONE<br><span>2–3 box: 1.500/pack | 4–10 box: 2.800/pack<br>Maks 10 box</span></div>
+        </div>
+      </div>
+    </div>
+          <!-- FITUR KERANJANG (CAMPUR PRODUK) -->
+      <div class="cart-section">
+        <div class="cart-header">
+          <h3>🛒 Keranjang Belanja <span style="font-size:0.7rem;">(bisa campur AQUA + VIT + MIZONE)</span></h3>
+          <div style="display: flex; gap: 10px;">
+            <button id="btnTambahKeranjang" class="btn-tambah-keranjang">➕ Tambahkan ke Keranjang</button>
+            <button id="btnResetKeranjang" class="btn-reset-keranjang">🗑 Reset Semua</button>
+          </div>
+        </div>
+        
+        <div class="cart-table">
+          <div class="cart-grid-header">
+            <div>Program Promo</div>
+            <div>Jumlah Box</div>
+            <div>Diskon/Box</div>
+            <div>Total Diskon</div>
+            <div>Aksi</div>
+          </div>
+          <div id="cartListContainer"></div>
+          <div id="emptyCartMsg" class="keranjang-kosong">✨ Keranjang kosong. Pilih promo, masukkan jumlah box, lalu klik "Tambahkan ke Keranjang"</div>
+        </div>
+        
+        <div class="cart-total">
+          <span>🏆 TOTAL SEMUA DISKON (Gabungan)</span>
+          <span class="grand-total" id="cartTotal">Rp0</span>
+        </div>
+      </div>
+    <footer class="footer-retail">© Mei 2026 - Program Promo Retail Modern | Hitung diskon realtime</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
